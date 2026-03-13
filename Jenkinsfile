@@ -12,6 +12,7 @@ pipeline {
         K8S_NAMESPACE = 'default'
         GIT_COMMIT_SHORT = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
         BUILD_TAG = "${env.BUILD_NUMBER}-${GIT_COMMIT_SHORT}"
+        SONAR_PROJECT = 'nexus-agentic-ai'
     }
 
     parameters {
